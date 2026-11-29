@@ -1,0 +1,18 @@
+BlogOutline AI - Mac commands (type them in Terminal)
+
+START
+  cd ~/Downloads/BlogOutlineAI
+  bash run.sh
+
+STOP
+  Press Control + C
+
+AFTER USING
+1. Save downloaded outlines into this folder:
+  mv ~/Downloads/blog-outline*.md ~/Downloads/BlogOutlineAI/outputs/
+2. Remove temporary Python files:
+  find ~/Downloads/BlogOutlineAI -name __pycache__ -exec rm -rf {} +
+3. Make a zip to submit (replaces an older one):
+  cd ~/Downloads
+  rm -f BlogOutlineAI_submit.zip
+  zip -r BlogOutlineAI_submit.zip BlogOutlineAI
