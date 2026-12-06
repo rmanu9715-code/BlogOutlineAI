@@ -1,12 +1,13 @@
 """BlogOutline AI web server (Python standard library only)."""
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from generator import generate
 
 PAGE = Path(__file__).parent / "static" / "index.html"
-PORT = 8000
+PORT = int(os.environ.get("PORT",8000))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -43,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(f"BlogOutline AI running at http://127.0.0.1:{PORT}")
     print("Press Control+C to stop.")
     try:
